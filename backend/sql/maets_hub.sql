@@ -1,0 +1,19 @@
+CREATE DATABASE IF NOT EXISTS maets_hub
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE maets_hub;
+
+CREATE TABLE IF NOT EXISTS games (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  genre VARCHAR(60) NOT NULL,
+  platform ENUM('PlayStation', 'Xbox', 'Nintendo', 'PC') NOT NULL,
+  rating TINYINT NOT NULL,
+  cover_path VARCHAR(255) NULL,
+  game_file_path VARCHAR(255) NULL,
+  game_file_name VARCHAR(255) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT chk_rating CHECK (rating BETWEEN 1 AND 5)
+);

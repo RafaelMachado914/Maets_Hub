@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Maets HUB - sua biblioteca pessoal de jogos.">
+  <title>Maets HUB — Biblioteca de jogos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Maets HUB, página inicial"><span>MAETS</span><b>HUB</b></a>
+    <span class="top-note">SUA COLEÇÃO EM UM SÓ LUGAR</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">BIBLIOTECA PESSOAL</p>
+        <h1>SEUS<br><span>JOGOS</span></h1>
+        <p class="intro-copy">Um lugar para reunir, organizar e revisitar sua coleção.</p>
+      </div>
+      <button class="button button-primary" id="openFormButton" type="button">Adicionar jogo <span
+          aria-hidden="true">+</span></button>
+    </section>
+
+    <section class="library-tools" aria-label="Ferramentas da biblioteca">
+      <div class="library-heading">
+        <div>
+          <p class="eyebrow">COLEÇÃO</p>
+          <h2>Minha biblioteca</h2>
+        </div>
+        <p id="gameCount" class="count">0 JOGOS</p>
+      </div>
+      <div class="filters">
+        <label class="search-wrap">
+          <span class="sr-only">Pesquisar jogos</span>
+          <span aria-hidden="true" class="search-symbol">⌕</span>
+          <input id="searchInput" type="search" placeholder="Pesquisar por jogo, gênero ou plataforma..."
+            autocomplete="off">
+        </label>
+        <label class="sr-only" for="platformFilter">Filtrar por plataforma</label>
+        <select id="platformFilter" class="filter-select">
+          <option value="">Todas as plataformas</option>
+          <option>PlayStation</option>
+          <option>Xbox</option>
+          <option>Nintendo</option>
+          <option>PC</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="gameGrid" class="game-grid" aria-live="polite" aria-busy="true">
+      <p class="empty-state">Carregando biblioteca...</p>
+    </section>
+
+    <footer class="footer"><span>MAETS HUB</span></footer>
+  </main>
+
+  <dialog id="gameDialog" class="game-dialog" aria-labelledby="dialogTitle">
+    <form id="gameForm" class="game-form" enctype="multipart/form-data">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">SUA COLEÇÃO</p>
+          <h2 id="dialogTitle">Adicionar jogo</h2>
+        </div>
+        <button type="button" class="close-button" id="closeDialogButton" aria-label="Fechar formulário">×</button>
+      </div>
+      <input type="hidden" id="gameId">
+      <label for="name">Nome do jogo <span>*</span></label>
+      <input id="name" name="name" maxlength="150" required placeholder="Ex.: Red Dead Redemption 2">
+
+      <div class="form-row">
+        <div><label for="genre">Gênero <span>*</span></label>
+          <select id="genre" name="genre" required>
+            <option value="">Selecione</option>
+            <option>Ação</option>
+            <option>Aventura</option>
+            <option>RPG</option>
+            <option>Roguelike</option>
+            <option>Plataforma</option>
+            <option>Estratégia</option>
+            <option>Esporte</option>
+            <option>Corrida</option>
+            <option>FPS</option>
+            <option>Terror</option>
+            <option>Luta</option>
+            <option>Simulação</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div><label for="platform">Plataforma <span>*</span></label>
+          <select id="platform" name="platform" required>
+            <option value="">Selecione</option>
+            <option>PlayStation</option>
+            <option>Xbox</option>
+            <option>Nintendo</option>
+            <option>PC</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset class="rating-field">
+        <legend>Avaliação <span>*</span></legend>
+        <div id="ratingControl" class="rating-control" role="radiogroup" aria-label="Avaliação de uma a cinco estrelas">
+          <button type="button" data-rating="1" aria-label="1 estrela" aria-pressed="false">★</button>
+          <button type="button" data-rating="2" aria-label="2 estrelas" aria-pressed="false">★</button>
+          <button type="button" data-rating="3" aria-label="3 estrelas" aria-pressed="false">★</button>
+          <button type="button" data-rating="4" aria-label="4 estrelas" aria-pressed="false">★</button>
+          <button type="button" data-rating="5" aria-label="5 estrelas" aria-pressed="false">★</button>
+        </div>
+        <input type="hidden" id="rating" name="rating" value="5">
+      </fieldset>
+
+      <div class="upload-block">
+        <label for="cover">Imagem da capa</label>
+        <input id="cover" name="cover" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+        <small>JPG, PNG ou WEBP. Até 500 MB por envio total.</small>
+        <div id="coverCurrent" class="current-file"></div>
+      </div>
+      <div class="upload-block">
+        <label for="gameFile">Arquivo compactado do jogo <span class="optional">(opcional)</span></label>
+        <input id="gameFile" name="gameFile" type="file" accept=".zip,.rar,application/zip,application/vnd.rar">
+        <small>ZIP ou RAR. Disponível para download na página do jogo.</small>
+        <div id="gameFileCurrent" class="current-file"></div>
+      </div>
+      <p id="formMessage" class="form-message" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" id="cancelButton">Cancelar</button>
+        <button type="submit" class="button button-primary" id="saveButton">Salvar jogo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirmDialog" class="confirm-dialog">
+    <div class="confirm-content">
+      <p class="eyebrow">CONFIRMAR EXCLUSÃO</p>
+      <h2>Remover este jogo?</h2>
+      <p>O registro e os arquivos enviados serão removidos da biblioteca.</p>
+      <div class="dialog-actions"><button class="button button-secondary" id="keepGameButton">Cancelar</button><button
+          class="button button-danger" id="confirmDeleteButton">Excluir jogo</button></div>
+    </div>
+  </dialog>
+</body>
+
+</html>
