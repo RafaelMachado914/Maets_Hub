@@ -1,16 +1,20 @@
+
 const mysql = require("mysql2/promise");
 
 const databaseName = process.env.DB_NAME || "maets_hub";
 
-// Evita nomes inválidos no identificador do banco configurado no .env.
-if (!/^[a-zA-Z0-9_]+$/.test(databaseName)) {
-  throw new Error("DB_NAME inválido. Use apenas letras, números e underline.");
+if (!/^[a-zA-Z0-9_-]+$/.test(databaseName)) {
+  throw new Error("DB_NAME inválido.");
 }
 
 const connectionConfig = {
   host: process.env.DB_HOST || "localhost",
+  port: Number(process.env.DB_PORT || 3306),
   user: process.env.DB_USER || "root",
-  password: process.env.DB_PASSWORD || ""
+  password: process.env.DB_PASSWORD || "",
+  ssl: process.env.DB_SSL === "true"
+    ? { rejectUnauthorized: true }
+    : undefined
 };
 
 let pool;
@@ -19,8 +23,8 @@ let initialization;
 async function initializeDatabase() {
   if (!initialization) {
     initialization = (async () => {
-      // Primeiro conecta ao servidor MySQL sem selecionar um banco específico.
       const connection = await mysql.createConnection(connectionConfig);
+
       try {
         await connection.query(
           `CREATE DATABASE IF NOT EXISTS ${mysql.escapeId(databaseName)} CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
