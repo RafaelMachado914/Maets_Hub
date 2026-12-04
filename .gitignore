@@ -1,0 +1,19 @@
+# Dependências do Node.js
+backend/node_modules/
+
+# Variáveis de ambiente e credenciais
+backend/.env
+.env
+
+# Arquivos enviados pela aplicação (não versionar dados dos usuários)
+backend/uploads/*
+!backend/uploads/images/
+!backend/uploads/games/
+backend/uploads/images/*
+backend/uploads/games/*
+!backend/uploads/images/.gitkeep
+!backend/uploads/games/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
